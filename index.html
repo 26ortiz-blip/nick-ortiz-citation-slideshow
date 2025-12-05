@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nick Ortiz Citation Slideshow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg1: #1e293b;
+    --bg2: #0f172a;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.2);
+    --text-main: #f9fafb;
+    --text-muted: #cbd5f5;
+    --card-bg: rgba(15,23,42,0.92);
+    --card-border: rgba(148,163,184,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(circle at top left, #38bdf8 0, #0f172a 45%, #020617 100%);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 4vh 6vw;
+  }
+  .slide.active { display: flex; }
+  .slide-inner {
+    margin: auto;
+    max-width: 900px;
+    padding: 40px 48px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 24px 70px rgba(15,23,42,0.8);
+    backdrop-filter: blur(18px);
+  }
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  h1 { font-size: 2.4rem; margin-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; font-weight: 500; color: var(--text-muted); margin-bottom: 1.4rem; }
+  ul { list-style: none; margin-top: 0.8rem; }
+  ul li {
+    font-size: 1.02rem;
+    margin-bottom: 0.35rem;
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    color: #e5e7eb;
+  }
+  ul li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .section-label {
+    margin-top: 1.4rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+  .pill {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-soft);
+    background: rgba(15,23,42,0.9);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .pill::before { content: "✓"; font-size: 0.8rem; }
+
+  .nav {
+    position: fixed;
+    bottom: 14px;
+    left: 0; right: 0;
+    padding: 0 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.85rem; color: var(--text-muted);
+    pointer-events: none;
+  }
+  .nav-step {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.5);
+    background: rgba(15,23,42,0.9);
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+  .nav-step.disabled { opacity: 0.35; cursor: default; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 – EasyBib -->
+<section class="slide active" data-slide="0">
+  <div class="slide-inner">
+    <div class="eyebrow"><span>⚡</span>EasyBib — Fast MLA Citations</div>
+    <h1>Using EasyBib for MLA</h1>
+    <h2>Best for quick website and book citations.</h2>
+    <ul>
+      <li>Go to <strong>easybib.com</strong> and choose <strong>MLA</strong>.</li>
+      <li>Select source type: Website, Book, Journal.</li>
+      <li>Paste URL or search by title/ISBN.</li>
+      <li>Check and fix missing/incorrect info.</li>
+      <li>Click <strong>Complete Citation</strong>.</li>
+      <li>Copy/paste into your Works Cited page.</li>
+    </ul>
+    <div class="section-label">Why use EasyBib</div>
+    <div class="pill-row">
+      <div class="pill">Super fast</div>
+      <div class="pill">Autofills info</div>
+      <div class="pill">Great for websites</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 2 – Google Docs -->
+<section class="slide" data-slide="1">
+  <div class="slide-inner">
+    <div class="eyebrow"><span>🧾</span>Google Docs — Built-In Citations</div>
+    <h1>Using Google Docs Citation Tool</h1>
+    <h2>Best when writing directly in Google Docs.</h2>
+    <ul>
+      <li>Tools → Citations → Choose <strong>MLA</strong>.</li>
+      <li>Click <strong>Add Source</strong> and fill in the fields.</li>
+      <li>Click <strong>Cite</strong> for in-text citation.</li>
+      <li>Click <strong>Insert Works Cited</strong> to auto-generate your list.</li>
+    </ul>
+    <div class="section-label">Why use Google Docs</div>
+    <div class="pill-row">
+      <div class="pill">Everything stays in your doc</div>
+      <div class="pill">One-click citations</div>
+      <div class="pill">Auto Works Cited</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3 – In-Text Citations -->
+<section class="slide" data-slide="2">
+  <div class="slide-inner">
+    <div class="eyebrow"><span>✏️</span> MLA In-Text Citations</div>
+    <h1>How to Write In-Text Citations</h1>
+    <h2>Short citations inside your paragraph that show where your info came from.</h2>
+    <ul>
+      <li>Format: <strong>(Author Last Name Page Number)</strong></li>
+      <li>Example with author + page: <strong>(Smith 45)</strong></li>
+      <li>No author? Use shortened title: <strong>("Climate Change Study")</strong></li>
+      <li>For websites with no page numbers: <strong>(Jones)</strong></li>
+      <li>Google Docs can insert these automatically when you click <strong>Cite</strong>.</li>
+    </ul>
+    <div class="section-label">Why this matters</div>
+    <div class="pill-row">
+      <div class="pill">Avoids plagiarism</div>
+      <div class="pill">Shows credibility</div>
+      <div class="pill">Matches Works Cited</div>
+    </div>
+  </div>
+</section>
+
+<div class="nav">
+  <button class="nav-step" id="prevBtn">◀ Previous</button>
+  <button class="nav-step" id="nextBtn">Next ▶</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  function updateSlides() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.classList.toggle('disabled', current === 0);
+    nextBtn.classList.toggle('disabled', current === slides.length - 1);
+  }
+
+  prevBtn.onclick = () => { if (current > 0) current--; updateSlides(); };
+  nextBtn.onclick = () => { if (current < slides.length - 1) current++; updateSlides(); };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === "ArrowRight") nextBtn.onclick();
+    if (e.key === "ArrowLeft") prevBtn.onclick();
+  });
+
+  updateSlides();
+</script>
+
+</body>
+</html>
